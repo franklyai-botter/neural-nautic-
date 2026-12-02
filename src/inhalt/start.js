@@ -298,6 +298,35 @@ export const LEISTUNGEN = {
   cta: { text: 'KI-Potenzialcheck buchen', href: SITE.kiCheck, extern: true },
 };
 
+/* ---------- L8 seit 02.12.2026: Leistungsstrecke (Querlauf mit Route und Schaubildern) ----------
+   Frank 02.12.2026: „ins Seitwärtsscrollen umändern, ausschmücken und visualisieren, das sind meine Kernkompetenzen“.
+   Reihenfolge nach Projektlogik (Hauptspur) plus begleitende Spur. Karten-Texte bleiben die aus LEISTUNGEN.karten;
+   neu sind nur Phasenwort, Spur und Schaubild. Phasenwörter, Kopf- und Spurtexte von Frank am
+   02.12.2026 freigegeben („ja go“). „schaubild“ = Schlüssel in src/funnel/leistungs-schaubilder.js. */
+const karte = (anker) => LEISTUNGEN.karten.find((k) => k.anker === anker);
+export const STRECKE = {
+  label: 'Leistungen',
+  hinweis: 'Die Strecke eines KI-Vorhabens',
+  haupt: [
+    { ...karte('ki-potenzialanalyse'), phase: 'Verstehen', schaubild: 'potenzial' },
+    { ...karte('ki-architektur'), phase: 'Planen', schaubild: 'architektur' },
+    { ...karte('controlled-pilot'), phase: 'Erproben', schaubild: 'pilot' },
+    { ...karte('ki-automatisierung'), phase: 'Umsetzen', schaubild: 'automatisierung' },
+    { ...karte('agentic-engineering'), phase: 'Entwickeln', schaubild: 'agentic' },
+  ],
+  begleit: {
+    titel: 'Begleitet das ganze Vorhaben',
+    linie: 'Begleitend: Governance · Schulung · Tool-Kompass',
+    karten: [
+      { ...karte('ki-governance-und-sicherheit'), phase: 'Absichern', schaubild: 'governance' },
+      { ...karte('ki-schulung-und-befaehigung'), phase: 'Befähigen', schaubild: 'schulung' },
+      { ...karte('ki-tool-kompass'), phase: 'Auswählen', schaubild: 'kompass' },
+    ],
+  },
+  // Schluss der Strecke: Satz von Frank (15.11.2026), Knopf und Link wie bisher unter den Karten
+  schluss: 'Sprechen wir über Ihren nächsten KI-Schritt.',
+};
+
 /* ---------- L10: Store-Platz mit dem Reifegrad-Check (Frank, 14.11.2026) ---------- */
 // Fragen, Regeln und Texte wörtlich aus ki-im-unternehmen.js (dort aus ReifegradCheck.tsx). Hier wird nur zugeordnet.
 const RC = REIFEGRAD.check;

@@ -17,6 +17,7 @@ import './funnel.css';
 import { netzHintergrund } from './netz-hintergrund.js';
 import { claimVerlinken } from './fuss-claim.js';
 import { turm, kachelnAnZiffern } from './schichten-kacheln.js';   // Schicht-Kacheln Silber-Keramik (Frank, 02.12.2026)
+import { leistungsstrecke } from './leistungsstrecke.js';   // Leistungsstrecke (Frank, 02.12.2026)
 import { chatWidget } from '../seiten/chat.js';
 import * as I from '../inhalt/start.js';
 import figuren from '../../figuren.json';
@@ -429,46 +430,15 @@ window.addEventListener('resize', crewAusrichten);
    Link. Klickflaeche = ganze Karte (Pseudo-Element des Knopfs), der Link liegt darueber. Der NN-Kompassstern steht als
    kleines Icon in der Nummernzeile, unveraendert (nur Verschiebung/Deckkraft beim Einspielen). */
 const L = I.LEISTUNGEN;
-const kt = karten({
-  id: 'leistungen', titel: esc(L.titel), text: L.text,
-  karten: L.karten.map((k) => ({ titel: k.titel, kurz: k.kurz, ergebnis: k.ergebnis, href: `/leistungen#${k.anker}` })),
-  figur: { src: '', w: 1, h: 1, alt: '' },
-  ergebnisLabel: L.ergebnisLabel, mehr: L.mehr, cta: L.cta, alle: W.alle, lenis,
+// Seit 02.12.2026 (Frank): Leistungen als Strecke im Querlauf mit Route und Schaubildern statt Kartenraster.
+// Die bisherige Kartenfassung (Raster aus 8 Karten) steht in der Historie bis Commit 312515f.
+const strecke = leistungsstrecke({
+  id: 'leistungen', label: I.STRECKE.label, titel: L.titel, text: L.text, hinweis: I.STRECKE.hinweis,
+  haupt: I.STRECKE.haupt, begleit: I.STRECKE.begleit, ergebnisLabel: L.ergebnisLabel, mehr: L.mehr,
+  schluss: I.STRECKE.schluss, cta: L.cta, alle: W.alle,
 });
-kt.el.classList.add('nn-leistungen');
-const leistungsKarten = [...kt.el.querySelectorAll('.bs-karte-w')];
-leistungsKarten.forEach((li, i) => {
-  const k = L.karten[i];
-  const knopfEl = qs('.bs-karte', li);
-  const titel = document.createElement('h3');
-  titel.className = 'nn-lk__titel';
-  li.prepend(titel);
-  titel.append(knopfEl);
-  li.insertAdjacentHTML('beforeend', `
-    <p class="nn-lk__kurz">${esc(k.kurz)}</p>
-    <div class="nn-lk__erg"><small>${esc(L.ergebnisLabel)}</small><p>${esc(k.ergebnis)}</p></div>
-    <a class="bs-link nn-lk__mehr" href="/leistungen#${esc(k.anker)}"><span>${esc(L.mehr)}<span class="sr-only">: ${esc(k.titel)}</span></span><i aria-hidden="true">→</i></a>`);
-  qs('.bs-karte__nr', knopfEl).insertAdjacentHTML('afterbegin', '<img class="nn-lk__stern" src="/brand/nn-stern-kompass-128.png" alt="" width="20" height="20" decoding="async" />');
-});
-main.append(kt.el);
-// Einspielen wie Schichten: jede Karte steigt per Clip von unten auf, darin stapeln sich die Ebenen von unten nach
-// oben (Link, Ergebnis, Kurztext, Titel, Nummer), zuletzt erscheint der Stern. Je Reihe gestaffelt.
-function leistungenEin() {
-  if (reduced) return;
-  const spalten = getComputedStyle(kt.feld).gridTemplateColumns.split(' ').length || 1;
-  leistungsKarten.forEach((li, i) => {
-    const d = (i % spalten) * 0.1;
-    const ebenen = ['.nn-lk__mehr', '.nn-lk__erg', '.nn-lk__kurz', '.bs-karte__titel'].map((s) => qs(s, li));
-    const nr = [...li.querySelectorAll('.bs-karte__nr > span')];
-    gsap.timeline({ scrollTrigger: { trigger: li, start: 'top 92%', once: true } })
-      .fromTo(li, { clipPath: 'inset(100% 0% 0% 0% round 14px)', y: 46 }, { clipPath: 'inset(0% 0% 0% 0% round 14px)', y: 0, duration: 1.05, ease: 'expo.inOut', clearProps: 'clipPath,transform' }, d)
-      .fromTo(ebenen, { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, ease: 'expo.out', stagger: 0.07 }, d + 0.4)
-      .fromTo(nr, { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, ease: 'expo.out' }, d + 0.78)
-      .fromTo(qs('.nn-lk__stern', li), { y: 10, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, ease: 'expo.out' }, d + 0.98);
-  });
-}
-starten.push(leistungenEin);
-window.__leistungen = kt;   // fuer qa: Dialog oeffnen
+main.append(strecke.el);
+starten.push(strecke.start);
 
 /* ---------------- L9: Callout Werkzeuge ---------------- */
 main.append(callout({ id: 'werkzeuge', satz: true, label: W.werkzeuge.titel, titel: esc(W.werkzeuge.text), knopf: { text: W.werkzeuge.knopf, href: W.werkzeuge.href } }).el);

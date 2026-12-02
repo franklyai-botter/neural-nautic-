@@ -1,0 +1,176 @@
+/* Seit 02.12.2026: Leistungsstrecke (siehe leistungsstrecke.js). Farben und Schriften aus dem Kern (grund.css),
+   Karteninhalt wie die bisherigen Leistungskarten (.nn-lk__*), nur groesser und mit Schaubild. */
+
+.nn-ls { position: relative; background: var(--bs-dunkel); color: #fff; }
+.nn-ls__pin { position: relative; }
+.nn-ls__spur { position: relative; display: flex; align-items: flex-start; }
+
+/* ---------- Querlage (ab 992px, angepinnt) ---------- */
+.nn-ls.is-quer .nn-ls__pin { position: sticky; top: 0; height: 100vh; overflow: hidden; overflow: clip; }
+.nn-ls.is-quer .nn-ls__spur { width: max-content; height: 100%; gap: clamp(56px, 6vw, 120px);
+  padding: max(104px, 14vh) clamp(48px, 8vw, 160px) 0 var(--bs-rand); will-change: transform; }
+.nn-ls__kopf { flex: none; display: grid; gap: 22px; align-content: center; width: clamp(320px, 33vw, 520px); }
+.nn-ls.is-quer .nn-ls__kopf { height: calc(100vh - max(104px, 14vh) - 8vh); }
+.nn-ls__hinweis { font: 500 12px/1 var(--bs-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--bs-akzent); }
+.nn-ls__hinweis span { display: inline-block; animation: nn-ls-schub 1.6s ease-in-out infinite; }
+@keyframes nn-ls-schub { 50% { transform: translateX(8px); } }
+
+.nn-ls__stationen, .nn-ls__begleit-karten { display: flex; align-items: flex-start; gap: clamp(32px, 3.6vw, 64px); margin: 0; padding: 0; list-style: none; }
+.nn-ls__station { position: relative; flex: none; width: clamp(380px, 33vw, 540px); padding-top: 46px; }
+.nn-ls__station--begleit { width: clamp(340px, 28vw, 440px); padding-top: 0; }
+
+/* Route: Grundlinie, Fuellung bis zur Marke (scaleX aus JS), Knoten je Station */
+.nn-ls__route { position: absolute; height: 2px; transform: translateY(-50%); background: rgba(111, 239, 245, .14); pointer-events: none; }
+.nn-ls__route-voll { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--bs-akzent-hell), var(--bs-akzent) 70%, var(--bs-leuchten));
+  box-shadow: 0 0 12px rgba(63, 212, 224, .55); }
+.nn-ls__knoten { position: absolute; top: 0; left: 26px; width: 18px; height: 18px; border-radius: 50%; z-index: 1;
+  border: 2px solid rgba(111, 239, 245, .4); background: var(--bs-dunkel); transition: background .5s, border-color .5s, box-shadow .5s; }
+.is-erreicht > .nn-ls__knoten { background: var(--bs-akzent); border-color: var(--bs-leuchten);
+  box-shadow: 0 0 0 7px rgba(63, 212, 224, .14), 0 0 20px rgba(63, 212, 224, .65); }
+
+/* Begleitende Spur: gestrichelt, laeuft langsam mit */
+.nn-ls__begleitlinie { position: absolute; height: 2px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(111, 239, 245, .42) 0 10px, transparent 10px 20px);
+  animation: nn-ls-lauf 1.8s linear infinite; }
+.nn-ls__begleitlinie span { position: absolute; left: 0; top: 12px; white-space: nowrap; font: 500 11px/1 var(--bs-mono); letter-spacing: .12em;
+  text-transform: uppercase; color: rgba(255, 255, 255, .55); }
+@keyframes nn-ls-lauf { to { background-position: 20px 0; } }
+
+.nn-ls__begleit { position: relative; flex: none; display: grid; gap: 18px; }
+.nn-ls__begleit-titel { position: relative; min-height: 46px; margin: 0; padding: 0 0 0 64px; font: 500 12px/18px var(--bs-mono);
+  letter-spacing: .12em; text-transform: uppercase; color: var(--bs-akzent); }
+.nn-ls__begleit.is-erreicht .nn-ls__knoten--begleit { background: var(--bs-akzent); border-color: var(--bs-leuchten);
+  box-shadow: 0 0 0 7px rgba(63, 212, 224, .14), 0 0 20px rgba(63, 212, 224, .65); }
+
+/* Karte */
+.nn-ls__karte { display: flex; flex-direction: column; gap: 13px; padding: 20px 22px 22px; border-radius: var(--bs-radius);
+  background: linear-gradient(180deg, #11191d, #0c1012); border: 1px solid rgba(255, 255, 255, .08);
+  transition: border-color .6s, box-shadow .6s; }
+.is-erreicht > .nn-ls__karte { border-color: rgba(63, 212, 224, .32); box-shadow: 0 24px 60px -30px rgba(63, 212, 224, .35); }
+.nn-ls__nr { display: flex; align-items: center; gap: 10px; font: 500 11.5px/1 var(--bs-mono); letter-spacing: .12em; text-transform: uppercase; }
+.nn-ls__nr img { width: 18px; height: 18px; flex: none; }
+.nn-ls__nr b { font-weight: 500; color: var(--bs-akzent); }
+.nn-ls__nr span { margin-left: auto; color: rgba(255, 255, 255, .55); }
+.nn-ls__titel { margin: 0; font: 700 clamp(20px, 1.6vw, 26px)/1.05 var(--bs-display); letter-spacing: -.005em; text-transform: uppercase; }
+.nn-ls__karte--klein .nn-ls__titel { font-size: clamp(18px, 1.3vw, 21px); }
+.nn-ls__bild { position: relative; height: clamp(150px, 26vh, 250px); border-radius: 10px; overflow: hidden;
+  background:
+    linear-gradient(rgba(111, 239, 245, .045) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, rgba(111, 239, 245, .045) 1px, transparent 1px) 0 0 / 22px 22px,
+    radial-gradient(ellipse 80% 70% at 50% 60%, rgba(26, 78, 94, .45), transparent 75%), #0a1316;
+  border: 1px solid rgba(111, 239, 245, .1); }
+.nn-ls__kurz { font: 400 15px/1.5 var(--bs-text); color: rgba(255, 255, 255, .8); text-wrap: pretty; }
+.nn-ls__erg { display: grid; gap: 7px; padding: 12px 15px 13px; border-radius: 10px; background: var(--bs-akzent); color: var(--bs-akzent-tinte); }
+.nn-ls__erg small { font: 500 10.5px/1 var(--bs-mono); letter-spacing: .12em; text-transform: uppercase; }
+.nn-ls__erg p { font: 600 14.5px/1.3 var(--bs-display); text-wrap: pretty; }
+.nn-ls__mehr { align-self: flex-start; font-size: 13px; }
+/* Begleitkarten ohne Ergebnis-Kasten zu verlieren, aber kompakter */
+.nn-ls__karte--klein .nn-ls__kurz { font-size: 14px; }
+
+/* Schluss */
+.nn-ls__schluss { flex: none; display: grid; gap: 22px; justify-items: start; width: clamp(300px, 26vw, 440px); }
+.nn-ls.is-quer .nn-ls__schluss { align-self: center; margin-top: -6vh; }
+.nn-ls__satz { font: 700 clamp(28px, 2.7vw, 44px)/1.04 var(--bs-display); letter-spacing: -.015em; text-transform: uppercase; }
+
+/* ---------- Wischen (unter 992px oder Reduced Motion) ---------- */
+.nn-ls.is-wisch .nn-ls__spur { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin;
+  gap: 18px; padding: 96px var(--bs-rand) 88px; scroll-padding-inline: var(--bs-rand); }
+.nn-ls.is-wisch .nn-ls__kopf { width: min(84vw, 520px); align-self: center; scroll-snap-align: start; }
+.nn-ls.is-wisch .nn-ls__stationen, .nn-ls.is-wisch .nn-ls__begleit-karten { gap: 18px; }
+.nn-ls.is-wisch .nn-ls__station { width: min(84vw, 460px); scroll-snap-align: start; }
+.nn-ls.is-wisch .nn-ls__bild { height: 200px; }
+.nn-ls.is-wisch .nn-ls__begleit-titel { padding-left: 56px; }
+.nn-ls.is-wisch .nn-ls__schluss { width: min(84vw, 460px); align-self: center; scroll-snap-align: start; padding-right: var(--bs-rand); }
+@media (max-width: 991px) { .nn-ls__hinweis { font-size: 11px; } }
+
+/* ---------- Schaubilder ---------- */
+.nn-sb { display: block; width: 100%; height: 100%; }
+svg.nn-sb { padding: 10px 12px 6px; overflow: visible; }
+.nn-sb__achse { stroke: rgba(255, 255, 255, .35); stroke-width: 1.2; }
+.nn-sb__teil { stroke: rgba(255, 255, 255, .13); stroke-dasharray: 4 5; }
+.nn-sb__feld { fill: rgba(63, 212, 224, .07); }
+.nn-sb__klein { font: 500 10.5px var(--bs-mono); letter-spacing: .04em; fill: rgba(255, 255, 255, .55); }
+.nn-sb__akzent { fill: var(--bs-akzent); }
+/* Potenzialanalyse */
+.nn-sb__punkte circle { fill: rgba(255, 255, 255, .34); transition: fill .6s, filter .6s; }
+.is-sortiert .nn-sb__punkte circle:not([data-gut=""]) { fill: var(--bs-akzent); filter: drop-shadow(0 0 6px rgba(63, 212, 224, .75)); }
+.nn-sb__ziffern text { font: 700 11px var(--bs-display); fill: #fff; }
+.nn-sb__fahrplan { fill: none; stroke: var(--bs-akzent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Pilot */
+.nn-sb__balken rect { fill: rgba(255, 255, 255, .28); transition: fill .6s; }
+.is-gemessen .nn-sb__balken rect[data-ueber="1"] { fill: var(--bs-akzent); }
+.nn-sb__ziel { stroke: var(--bs-akzent); stroke-width: 1.2; stroke-dasharray: 5 5; }
+.nn-sb__seg { fill: none; stroke-width: 11; transition: stroke .6s, filter .6s; }
+.nn-sb__seg--stopp { stroke: rgba(255, 255, 255, .16); }
+.nn-sb__seg--anpassen { stroke: rgba(255, 255, 255, .3); }
+.nn-sb__seg--skalieren { stroke: rgba(63, 212, 224, .3); }
+.is-entschieden .nn-sb__seg--skalieren { stroke: var(--bs-akzent); filter: drop-shadow(0 0 8px rgba(63, 212, 224, .65)); }
+.nn-sb__skal { transition: fill .6s; }
+.is-entschieden .nn-sb__skal { fill: var(--bs-akzent); }
+.nn-sb__zeiger line { stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+.nn-sb__zeiger circle { fill: #fff; }
+/* Architektur: Turm aus den Schicht-Kacheln, schraeg versetzt wie auf der Startseite */
+.nn-sb--architektur { position: relative; }
+.nn-sb--architektur img { position: absolute; height: 46%; width: auto; left: calc(13% + var(--i) * 3.6%); bottom: calc(5% + var(--i) * 7.3%);
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .5)); }
+.nn-sb__legende { position: absolute; right: 6%; top: 12%; margin: 0; font: 500 10.5px/1 var(--bs-mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
+.nn-sb__legende--unten { top: auto; bottom: 10%; }
+.nn-sb__legende b { font-weight: 500; color: var(--bs-akzent); margin-right: 6px; }
+.nn-sb--architektur .bs-ki { left: 8px; bottom: 8px; top: auto; }
+.nn-sb__zahl { font: 700 22px var(--bs-display); fill: #fff; }
+/* Automatisierung */
+.nn-sb__bahn { stroke: rgba(111, 239, 245, .28); stroke-width: 2; stroke-dasharray: 3 5; }
+.nn-sb__stat rect { fill: #0e1c21; stroke: rgba(111, 239, 245, .3); stroke-width: 1.2; }
+.nn-sb__stat.is-puls rect { animation: nn-sb-puls .7s ease-out; }
+@keyframes nn-sb-puls { 0% { fill: rgba(63, 212, 224, .45); stroke: var(--bs-leuchten); } 100% { fill: #0e1c21; stroke: rgba(111, 239, 245, .3); } }
+.nn-sb__symbole path, .nn-sb__symbole circle { fill: none; stroke: rgba(255, 255, 255, .75); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.nn-sb__pakete rect { fill: var(--bs-akzent); opacity: 0; filter: drop-shadow(0 0 6px rgba(63, 212, 224, .8)); }
+/* Agentic Engineering */
+.nn-sb__agent > circle:first-child { fill: #0e1c21; stroke: var(--bs-akzent); stroke-width: 1.4; }
+.nn-sb__agent rect { fill: none; stroke: rgba(255, 255, 255, .75); stroke-width: 1.3; }
+.nn-sb__auge { fill: var(--bs-leuchten); }
+.nn-sb__rahmen { fill: rgba(63, 212, 224, .04); stroke: rgba(111, 239, 245, .25); stroke-dasharray: 4 4; transition: stroke .6s, fill .6s; }
+.is-fertig .nn-sb__rahmen { stroke: var(--bs-akzent); stroke-dasharray: none; fill: rgba(63, 212, 224, .08); }
+.nn-sb__bloecke rect { fill: #1b2a30; stroke: rgba(111, 239, 245, .45); stroke-width: 1; }
+.nn-sb__bloecke rect[data-a="0"] { fill: #1f3a42; }
+.nn-sb__bloecke rect[data-a="2"] { fill: #16323a; }
+.nn-sb__haken { font: 700 14px var(--bs-display); fill: rgba(255, 255, 255, .4); }
+.nn-sb__tests .is-gruen .nn-sb__haken { fill: var(--bs-akzent); }
+.nn-sb__tests .is-rot .nn-sb__haken { fill: #ff8a6b; }
+.nn-sb__tests .is-gruen .nn-sb__klein { fill: rgba(255, 255, 255, .85); }
+/* Governance */
+.nn-sb__schild-grund { fill: rgba(63, 212, 224, .05); stroke: rgba(255, 255, 255, .16); stroke-width: 2; }
+.nn-sb__schild { fill: none; stroke: var(--bs-akzent); stroke-width: 3; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(63, 212, 224, .5)); }
+.is-zu .nn-sb__schild-grund { fill: rgba(63, 212, 224, .14); transition: fill .8s; }
+.nn-sb__schloss rect, .nn-sb__schloss path { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 2; transition: stroke .6s; }
+.nn-sb__schloss circle { fill: rgba(255, 255, 255, .55); }
+.is-zu .nn-sb__schloss rect, .is-zu .nn-sb__schloss path { stroke: #fff; }
+.nn-sb__regel rect { fill: none; stroke: rgba(255, 255, 255, .4); stroke-width: 1.4; transition: fill .4s, stroke .4s; }
+.nn-sb__regel path { fill: none; stroke: var(--bs-akzent-tinte); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .3s .1s; }
+.nn-sb__regel text { font: 500 12.5px var(--bs-text); fill: rgba(255, 255, 255, .55); transition: fill .4s; }
+.nn-sb__regel.is-an rect { fill: var(--bs-akzent); stroke: var(--bs-akzent); }
+.nn-sb__regel.is-an path { opacity: 1; }
+.nn-sb__regel.is-an text { fill: #fff; }
+/* Schulung */
+.nn-sb__team g { fill: rgba(255, 255, 255, .18); transition: fill .5s, filter .5s; }
+.nn-sb__team g.is-multi { fill: rgba(255, 255, 255, .34); }
+.nn-sb__team g.is-an { fill: var(--bs-akzent); filter: drop-shadow(0 0 5px rgba(63, 212, 224, .6)); }
+.nn-sb__team g.is-multi.is-an { fill: var(--bs-leuchten); }
+/* Tool-Kompass */
+.nn-sb__ring { fill: rgba(63, 212, 224, .05); stroke: rgba(111, 239, 245, .35); stroke-width: 1.5; }
+.nn-sb__ticks line { stroke: rgba(255, 255, 255, .3); stroke-width: 1.2; }
+.nn-sb__tool circle { fill: #eef2f3; stroke: rgba(255, 255, 255, .2); stroke-width: 2; transition: stroke .3s, filter .3s; }
+.nn-sb__tool image { opacity: .55; transition: opacity .3s; }
+.nn-sb__tool.is-pruef circle { stroke: rgba(111, 239, 245, .7); }
+.nn-sb__tool.is-pruef image, .nn-sb__tool.is-wahl image { opacity: 1; }
+.nn-sb__tool.is-wahl circle { stroke: var(--bs-akzent); stroke-width: 3; filter: drop-shadow(0 0 8px rgba(63, 212, 224, .8)); }
+.nn-sb__nadel path { fill: rgba(255, 255, 255, .85); }
+.nn-sb__nadel .nn-sb__nadel-spitze { fill: var(--bs-akzent); }
+.nn-sb__nadel circle { fill: #0b0d0e; stroke: #fff; stroke-width: 1.5; }
+.nn-sb__wahl { fill: var(--bs-akzent); opacity: 0; transition: opacity .5s; }
+.is-entschieden .nn-sb__wahl { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nn-ls__begleitlinie, .nn-ls__hinweis span { animation: none; }
+}
