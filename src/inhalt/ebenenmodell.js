@@ -13,7 +13,7 @@ export const EBENENMODELL = {
       title: "KI im Unternehmen",
       rhythm: "einmal aufgebaut, laufend gepflegt",
       href: "/ki-im-unternehmen",
-      items: ["Kurs: Strategie und Fahrplan", "Crew: Wandel und Befähigung", "Logbuch: KI-Managementsystem", "Schiff: KI-Architektur"],
+      items: ["Kurs: Strategie und Fahrplan", "Crew: Wandel und Befähigung", "Logbuch: KI-Managementsystem", "Maschinenraum: KI-Architektur"],
       steps: false,
     },
     {

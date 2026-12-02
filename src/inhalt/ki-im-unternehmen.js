@@ -19,8 +19,9 @@ export const REIHENFOLGE = ["KOPF", "WORAN_ES_HAENGT", "VORGEHEN", "REIFEGRAD", 
 // 0 Antwort zuerst
 export const KOPF = {
   eyebrow: "Methode · Im Unternehmen",
-  h1: "Vom KI-Hype zur kontrollierten Umsetzung: mit Kurs, Crew und Schiff",
-  text: "Ob sich KI für Ihr Unternehmen lohnt, entscheidet kein einzelnes Werkzeug. Es braucht einen klaren Kurs, eine Crew, die mitzieht, und ein seetüchtiges Schiff. Fehlt eines davon, bleibt es beim Experiment.",
+  // Weicher Trennstrich (U+00AD) in „Maschinenraum“: bei 360 px ragte das Wort in der H1 sonst über den Rand (02.12.2026)
+  h1: "Vom KI-Hype zur kontrollierten Umsetzung: mit Kurs, Crew und Maschinen­raum",
+  text: "Ob sich KI für Ihr Unternehmen lohnt, entscheidet kein einzelnes Werkzeug. Es braucht einen klaren Kurs, eine Crew, die mitzieht, und einen Maschinenraum, der rund läuft. Fehlt eines davon, bleibt es beim Experiment.",
 };
 
 // 1 Situation und Komplikation
@@ -58,24 +59,25 @@ export const KCS = [
     fehlt: "Systeme ohne Nutzen: Es wird gebaut, was technisch geht, nicht was sich rechnet." },
   { name: "Crew",   fach: "Menschen und Befähigung",  claim: "Nutzung statt bloßem Wissen.",    desc: "Führungskräfte, Multiplikatoren und Teams werden so eingebunden und geschult, dass die neuen Abläufe im Alltag tatsächlich genutzt werden. Der Betriebsrat ist gegebenenfalls früh an Bord.",
     fehlt: "Systeme ohne Nutzer: Die Lösung steht, aber niemand arbeitet damit, oft aus Sorge um die eigene Rolle." },
-  { name: "Schiff", fach: "KI-Architektur",           claim: "Seetüchtig statt Demo.",          desc: "Systeme, die stabil laufen, sicher sind und sich in Ihre bestehende IT einfügen, mit klarer Verantwortung für den Betrieb.",
+  { name: "Maschinenraum", fach: "KI-Architektur",    claim: "Im Betrieb, nicht nur in der Demo.", desc: "Systeme, die stabil laufen, sicher sind und sich in Ihre bestehende IT einfügen, mit klarer Verantwortung für den Betrieb.",
     fehlt: "Strategie bleibt Papier: Die Ideen sind gut, aber nichts davon läuft sicher im Betrieb." },
 ];
 
 // 2 Antwort: Kurs, Crew, Schiff
 export const VORGEHEN = {
   id: "vorgehen",
-  kicker: "Kurs · Crew · Schiff",
+  kicker: "Kurs · Crew · Maschinenraum",
   // Überschrift und Einleitung neu (Frank, 15.11.2026, Fassung A); bisher: „KI kommt in die Umsetzung, wenn Kurs, Crew
   // und Schiff gleichzeitig stimmen“ / „Die Gründe, warum KI im Ergebnis nicht ankommt, sind fast immer dieselben: …“
-  titel: "Kurs, Crew und Schiff: drei Dinge, ein Vorhaben.",
+  titel: "Kurs, Crew und Maschinenraum: drei Dinge, ein Vorhaben.",
   intro: "Wenn KI im Betrieb nicht ankommt, fehlt fast immer eines davon: ein klarer Kurs, eine Crew, die mitzieht, oder eine Architektur, die trägt. Deshalb planen wir alle drei zusammen, nicht nacheinander.",
   // Dreieck als SVG (viewBox 0 -50 600 350), drei Eckpunkte mit Name und Sachbegriff, in der Mitte der Text.
   dreieck: {
-    ariaLabel: "Dreieck aus Kurs (Strategie), Crew (Menschen und Befähigung) und Schiff (KI-Architektur)",
+    ariaLabel: "Dreieck aus Kurs (Strategie), Crew (Menschen und Befähigung) und Maschinenraum (KI-Architektur)",
     viewBox: "0 -50 600 350",
-    polygon: "300,40 90,210 510,210",
-    punkte: [{ x: 300, y: 40, t: "Kurs", s: "Strategie" }, { x: 90, y: 210, t: "Crew", s: "Befähigung" }, { x: 510, y: 210, t: "Schiff", s: "Architektur" }],
+    // Untere Ecken 40 nach innen (02.12.2026): „Maschinenraum“ (~210 breit) ragte bei x=510 über den Rand 600.
+    polygon: "300,40 130,210 470,210",
+    punkte: [{ x: 300, y: 40, t: "Kurs", s: "Strategie" }, { x: 130, y: 210, t: "Crew", s: "Befähigung" }, { x: 470, y: 210, t: "Maschinenraum", s: "Architektur" }],
     mitte: "ein Vorhaben",
   },
   karten: KCS,
@@ -291,7 +293,7 @@ const STRAENGE = [
 export const VORGEHENSMODELL = {
   kicker: "Vorgehensmodell",
   titel: "Kurs, Crew und Logbuch laufen als drei Stränge mit festen Schritten und vorzeigbaren Ergebnissen",
-  intro: "Der Kurs mündet in einen Fahrplan, die Crew in Abläufe, die genutzt werden, das Logbuch in ein dokumentiertes KI-Managementsystem. Die Stränge laufen parallel. Die Anwendungsfälle aus dem Fahrplan setzen wir danach als einzelne Projekte um, das Schiff dafür ist die Architektur weiter unten.",
+  intro: "Der Kurs mündet in einen Fahrplan, die Crew in Abläufe, die genutzt werden, das Logbuch in ein dokumentiertes KI-Managementsystem. Die Stränge laufen parallel. Die Anwendungsfälle aus dem Fahrplan setzen wir danach als einzelne Projekte um, der Maschinenraum dafür ist die Architektur weiter unten.",
   ebenenmodellAktiv: "unternehmen",
   straenge: STRAENGE,
   // Kopfzeile je Strang: {name} | {title} | {note} | „Ergebnis: {result}“; Schritte nummeriert 1 bis 6.
@@ -324,7 +326,7 @@ const MODELL_MARKUP = "<div class=\"m3d\" tabindex=\"0\" aria-label=\"Räumliche
 // 6 Architektur
 export const ARCHITEKTUR = {
   id: "architektur",
-  kicker: "Das Schiff · KI-Architektur",
+  kicker: "Der Maschinenraum · KI-Architektur",
   // Überschrift wie auf der Startseite (Frank, 15.11.2026); bisher: „Ein seetüchtiges Schiff hat sieben Schichten, und der
   // Datenschutz geht durch alle“
   titel: "Was KI im Betrieb trägt",

@@ -67,15 +67,15 @@ export const EINORDNUNGEN = [
     befund: "Microsoft, Alphabet, Amazon und Meta haben von Anfang 2023 bis Ende September 2026 rund 1.248 Mrd. US-Dollar in Sachanlagen gesteckt, vor allem in Rechenzentren und Chips. Allein im dritten Quartal 2026 waren es 202 Mrd., gut viermal so viel wie das ganze Manhattan-Projekt. Die Konzernzahlen sind nominal, die Vergleiche auf Preise von 2025 hochgerechnet.",
     folge: "An Rechenleistung wird KI in Ihrem Unternehmen kaum scheitern, sie wird reichlich vorhanden sein. Der Engpass liegt bei Ihren Daten, Ihren Abläufen und den Menschen, die damit arbeiten.",
     quelle: "Quartalsberichte (10-Q/10-K) bei der US-Börsenaufsicht SEC, Mittelabfluss für Sachanlagen ohne Leasing; Amazon Q3 2026 aus der Quartalsmitteilung vom 29.10.2026. Vergleiche: Planetary Society nach NASA-Haushaltsdaten (Apollo), Brookings (Manhattan-Projekt); hochgerechnet mit dem US-Verbraucherpreisindex. Abgerufen am 29.10.2026.",
-    link: { href: "/ki-im-unternehmen", text: "Kurs, Crew, Schiff" },
+    link: { href: "/ki-im-unternehmen", text: "Kurs, Crew, Maschinenraum" },
   },
   {
     rubrik: "Studie", stand: "25.08.2026",
     titel: "Acht von zehn spüren den Nutzen von KI, nur sechs von hundert sehen ihn deutlich im Ergebnis",
     befund: "80 % der Befragten berichten, dass KI ihre persönliche Produktivität verbessert hat. Nur 6 % schreiben mindestens 5 % ihres Betriebsergebnisses der KI zu und sehen deutlichen Nutzen, unverändert gegenüber dem Vorjahr. Einen Beitrag zum EBIT überhaupt sehen 37 %.",
-    folge: "Am Wissen über KI liegt es selten. Es fehlt meist ein klarer Kurs, eine Crew, die mitzieht, oder ein Schiff, das im Betrieb trägt.",
+    folge: "Am Wissen über KI liegt es selten. Es fehlt meist ein klarer Kurs, eine Crew, die mitzieht, oder ein Maschinenraum, der im Betrieb rund läuft.",
     quelle: "McKinsey & Company, „The state of AI in 2026: On the road to ROI“, 25.08.2026; Online-Umfrage, 1.719 Teilnehmende in 97 Ländern.",
-    link: { href: "/ki-im-unternehmen", text: "Kurs, Crew, Schiff" },
+    link: { href: "/ki-im-unternehmen", text: "Kurs, Crew, Maschinenraum" },
   },
   {
     rubrik: "Recht", stand: "29.10.2026",

@@ -172,13 +172,13 @@ export const WIRBEL = {
 export const EINSTIEG = {
   h1: ['AI-ern Sie noch –', 'oder profitieren Sie schon?'],
   // McKinsey & Company, „The state of AI in 2026: On the road to ROI“, 25.08.2026
-  satz: 'Acht von zehn Befragten spüren den Nutzen von KI, nur sechs von hundert sehen ihn deutlich im Ergebnis. Mit unserer Methode <strong>Kurs, Crew, Schiff</strong> bringen wir KI im Mittelstand dorthin, in Deutschland, Österreich und der Schweiz.',
+  satz: 'Acht von zehn Befragten spüren den Nutzen von KI, nur sechs von hundert sehen ihn deutlich im Ergebnis. Mit unserer Methode <strong>Kurs, Crew, Maschinenraum</strong> bringen wir KI im Mittelstand dorthin, in Deutschland, Österreich und der Schweiz.',
   quelle: { text: 'Zahlen: McKinsey, The state of AI in 2026, 25.08.2026', link: { text: 'Einordnung im Ausguck', href: '/wissen' } },
   cta: { text: 'KI-Potenzialcheck buchen', href: SITE.kiCheck, extern: true },
   beruhigung: BERUHIGUNG,
   beleg: 'Frank Schütt, AI Strategy & Application Expert, geprüft bei der TÜV SÜD Akademie',
   links: [
-    { text: 'So arbeiten wir: Kurs, Crew, Schiff →', href: '/ki-im-unternehmen' },
+    { text: 'So arbeiten wir: Kurs, Crew, Maschinenraum →', href: '/ki-im-unternehmen' },
     { text: 'Zertifikat Z-001124711 →', href: '/ueber-mich#zertifikate' },
   ],
 };
@@ -203,8 +203,8 @@ export const MANIFEST = {
 export const METHODE = {
   // Überschrift neu (Frank, 14.11.2026); bisher: „KI kommt im Betrieb an, wenn Kurs, Crew und Schiff gleichzeitig stimmen.“
   titel: 'So kommt KI im Betrieb an.',
-  // Maschinenraum statt Schiff (Frank, 02.12.2026): das Feld zeigt seit 02.12. den Platinen-Turm; Methodenname bleibt
-  // vorerst „Kurs, Crew, Schiff“. Bisher: „Ein Schiff, das trägt.“ / „Seetüchtig statt Demo.“
+  // Maschinenraum statt Schiff (Frank, 02.12.2026): das Feld zeigt seit 02.12. den Platinen-Turm; seit 02.12. heißt
+  // auch die Methode „Kurs, Crew, Maschinenraum“ (Frank). Bisher: „Ein Schiff, das trägt.“ / „Seetüchtig statt Demo.“
   text: 'Klarer Kurs. Eingespielte Crew. Ein Maschinenraum, der rund läuft. Fehlt eines davon, bleibt es beim Experiment. Deshalb planen wir alle drei als ein Vorhaben.',
   teile: [
     { name: 'Kurs', fach: 'Strategie', claim: 'Wohin, und was lohnt sich?', desc: 'Ziele, Engpässe und Anwendungsfälle werden nach Wirkung bewertet. Ergebnis ist ein Fahrplan, den Geschäftsführung und Fachbereiche mittragen.' },
