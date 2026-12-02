@@ -203,11 +203,13 @@ export const MANIFEST = {
 export const METHODE = {
   // Überschrift neu (Frank, 14.11.2026); bisher: „KI kommt im Betrieb an, wenn Kurs, Crew und Schiff gleichzeitig stimmen.“
   titel: 'So kommt KI im Betrieb an.',
-  text: 'Klarer Kurs. Eingespielte Crew. Ein Schiff, das trägt. Fehlt eines davon, bleibt es beim Experiment. Deshalb planen wir alle drei als ein Vorhaben.',
+  // Maschinenraum statt Schiff (Frank, 02.12.2026): das Feld zeigt seit 02.12. den Platinen-Turm; Methodenname bleibt
+  // vorerst „Kurs, Crew, Schiff“. Bisher: „Ein Schiff, das trägt.“ / „Seetüchtig statt Demo.“
+  text: 'Klarer Kurs. Eingespielte Crew. Ein Maschinenraum, der rund läuft. Fehlt eines davon, bleibt es beim Experiment. Deshalb planen wir alle drei als ein Vorhaben.',
   teile: [
     { name: 'Kurs', fach: 'Strategie', claim: 'Wohin, und was lohnt sich?', desc: 'Ziele, Engpässe und Anwendungsfälle werden nach Wirkung bewertet. Ergebnis ist ein Fahrplan, den Geschäftsführung und Fachbereiche mittragen.' },
     { name: 'Crew', fach: 'Menschen und Befähigung', claim: 'Nutzung statt bloßem Wissen.', desc: 'Führungskräfte, Multiplikatoren und Teams werden so eingebunden und geschult, dass die neuen Abläufe im Alltag genutzt werden. Der Betriebsrat ist gegebenenfalls früh an Bord.' },
-    { name: 'Schiff', fach: 'KI-Architektur', claim: 'Seetüchtig statt Demo.', desc: 'Systeme, die stabil laufen, sicher sind und sich in Ihre bestehende IT einfügen, mit klarer Verantwortung für den Betrieb.' },
+    { name: 'Maschinenraum', fach: 'KI-Architektur', claim: 'Im Betrieb, nicht nur in der Demo.', desc: 'Systeme, die stabil laufen, sicher sind und sich in Ihre bestehende IT einfügen, mit klarer Verantwortung für den Betrieb.' },
   ],
   link: { text: 'Methode im Detail, mit Reifegrad-Check und Architektur →', href: '/ki-im-unternehmen' },
 };
