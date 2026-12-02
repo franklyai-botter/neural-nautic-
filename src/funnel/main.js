@@ -16,6 +16,7 @@ import {
 import './funnel.css';
 import { netzHintergrund } from './netz-hintergrund.js';
 import { claimVerlinken } from './fuss-claim.js';
+import { turm, kachelnAnZiffern } from './schichten-kacheln.js';   // Schicht-Kacheln Silber-Keramik (Frank, 02.12.2026)
 import { chatWidget } from '../seiten/chat.js';
 import * as I from '../inhalt/start.js';
 import figuren from '../../figuren.json';
@@ -147,7 +148,8 @@ const qg = teil(quergalerie({
     feldText({ gross: M.teile[2].name, klein: M.teile[2].fach, claim: M.teile[2].claim, text: M.teile[2].desc, lage: 'unten' }),
     // Bild bei Schiff (Frank, 15.11.2026): das Schiff im Laengsschnitt, im Rumpf die KI-Architektur als Raeume
     // (I.SCHIFF_BILD). Ersetzt den Schiff-Film; Schiffsbilder, Werft-Zeichnungen und „ohne Bild“ sind verworfen.
-    feldBild({ ...I.SCHIFF_BILD, form: 'breit', lage: 'oben' }),
+    // Seit 02.12.2026 (Frank): statt des Schiffsbilds der Turm aus den sieben Schicht-Kacheln (schichten-kacheln.js)
+    feldBuehne({ name: 'turm', form: 'breit', lage: 'oben', hinweis: I.KI }),
     // Vom Schiff direkt zur Einleitung der Schichten (Frank, 14.11.2026); der Methode-Link steht jetzt am Ende.
     // Das Titelfeld beginnt das helle Blatt (hellAb = zweites Titelfeld): Kapitelkante Bild -> Sachsprache.
     feldTitel({ titel: esc(S.titel), text: esc(S.text) }),
@@ -158,6 +160,8 @@ const qg = teil(quergalerie({
   ],
 }));
 main.append(qg.el);
+turm(qg.buehnen.turm, S.schichten, qg.el);   // Turm und Kacheln an den Ziffern (Frank, 02.12.2026)
+kachelnAnZiffern(qg.el);
 // NN-Monogramm am Ende der Galerie, mittig unter den Kapitel-Links (Frank, 15.11.2026). Datei unveraendert aus
 // Brand-Assets (public/brand/nn-monogramm.png = Brand-Assets/neuralnautic/nn-monogramm.png), nicht gedreht, kein Schatten.
 qs('.bs-quer__feld--zitat', qg.el)?.insertAdjacentHTML('beforeend',

@@ -1,0 +1,67 @@
+/* Seit 02.12.2026 (Frank): Turm der sieben Schicht-Kacheln (statt Schiffsbild) und Kacheln an den Chrom-Ziffern.
+   Geometrie des Turms (schraeg versetzt, Franks Wahl 28.11.): Bauhoehe H, Geschoss (Kachel) h = H / (1 + 6 * s),
+   jede Kachel s * h hoeher und d * w weiter rechts als die vorige.
+   s = 0,30 -> h = 35,71 % von H, Stufe = 10,71 % von H. Kachelbreite w = 1,15 * h = 0,4107 * H.
+   d = 0,10 -> Versatz = 0,04107 * H, Baubreite = w * 1,6 = 0,657 * H. */
+
+.nn-turm { position: absolute; inset: 0; container-type: size; overflow: hidden;
+  --stufe: 10.71%; --geschoss: 35.71%; --bau-h: 80cqh;
+  --kachel-b: calc(var(--bau-h) * .4107); --versatz: calc(var(--kachel-b) * .10);
+  --bau-b: calc(var(--kachel-b) + 6 * var(--versatz)); --marken-b: 300px;
+  background:
+    radial-gradient(ellipse 46% 42% at 40% 84%, rgba(26, 78, 94, .55), transparent 72%),
+    radial-gradient(ellipse 70% 60% at 50% 40%, rgba(14, 43, 54, .65), transparent 75%),
+    var(--bs-dunkel); }
+/* feines Raster wie ein Bauplan, zum Rand hin ausgeblendet */
+.nn-turm::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(111, 239, 245, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(111, 239, 245, .06) 1px, transparent 1px);
+  background-size: 44px 44px; background-position: center bottom;
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 45% 60%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 60% 70% at 45% 60%, #000 20%, transparent 75%); }
+
+.nn-turm__bau { position: absolute; bottom: 7cqh; height: var(--bau-h); width: var(--bau-b);
+  left: calc(50cqw - (var(--bau-b) + var(--marken-b)) / 2); }
+.nn-turm__boden { position: absolute; left: -16%; right: -16%; bottom: -5%; height: 12%; border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, .55), rgba(0, 0, 0, .25) 45%, transparent 70%); }
+.nn-turm__geschoss { position: absolute; width: var(--kachel-b); left: calc(var(--i) * var(--versatz)); height: var(--geschoss); bottom: calc(var(--i) * var(--stufe)); }
+.nn-turm__geschoss img { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; will-change: transform, opacity; }
+/* Schatten der Kachel auf der darunter liegenden (bzw. auf dem Boden), liegt unter dem Bild */
+.nn-turm__schatten { position: absolute; left: 4%; right: 4%; bottom: -6%; height: 26%; border-radius: 40%;
+  background: radial-gradient(ellipse at 50% 40%, rgba(0, 0, 0, .7), rgba(0, 0, 0, .3) 50%, transparent 72%); filter: blur(4px); transform-origin: 50% 50%; }
+/* Lichtkante an der Fuge beim Aufsetzen */
+.nn-turm__kante { position: absolute; left: 10%; right: 10%; bottom: 1.5%; height: 2px; opacity: 0; border-radius: 2px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--bs-leuchten) 30%, #fff 50%, var(--bs-leuchten) 70%, transparent);
+  box-shadow: 0 0 14px 2px rgba(63, 212, 224, .55); mix-blend-mode: screen; }
+
+/* Beschriftung rechts neben dem Geschoss, auf Hoehe des sichtbaren Streifens */
+.nn-turm__marke { position: absolute; left: calc(100% + 40px); width: calc(var(--marken-b) - 40px); margin: 0;
+  bottom: calc(var(--i) * var(--stufe) + var(--stufe) * .5); transform: translateY(50%);
+  display: flex; align-items: baseline; gap: 12px; color: rgba(255, 255, 255, .8); transition: color .4s; }
+/* Linie bis an die rechte Kante der eigenen Kachel: untere Geschosse liegen weiter links, ihre Linie ist laenger */
+.nn-turm__marke::before { content: ''; position: absolute; right: calc(100% + 8px); top: 50%; width: calc(30px + (6 - var(--i)) * var(--versatz)); height: 1px; background: rgba(111, 239, 245, .35); }
+.nn-turm__marke b { font: 500 12px/1 var(--bs-mono); letter-spacing: .1em; color: var(--bs-akzent); }
+.nn-turm__marke span { font: 600 clamp(14px, 1.15vw, 17px)/1.15 var(--bs-display); letter-spacing: -.005em; }
+.nn-turm__marke.is-aktiv { color: #fff; }
+.nn-turm__marke.is-aktiv b { color: var(--bs-leuchten); }
+.nn-turm__marke.is-aktiv::before { background: var(--bs-leuchten); }
+
+/* Zeile unter dem Turm: nur mobil (dort ist neben dem Turm kein Platz) */
+.nn-turm__zeile { display: none; }
+
+@media (max-width: 991px) {
+  .bs-quer__feld.nn-turm-feld { width: 100%; align-self: stretch; }
+  .nn-turm-feld .bs-quer__clip { aspect-ratio: 3 / 4; }
+  .nn-turm { --bau-h: 62cqh; --marken-b: 0px; }
+  .nn-turm__bau { bottom: 25cqh; }
+  .nn-turm__marke { display: none; }
+  .nn-turm__zeile { display: flex; flex-direction: column; align-items: center; gap: 6px; position: absolute; left: 0; right: 0; bottom: 11cqh; margin: 0; text-align: center; min-height: 2.6em; }
+  .nn-turm__zeile b { font: 500 11px/1 var(--bs-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--bs-akzent); min-height: 11px; }
+  .nn-turm__zeile span { font: 600 16px/1.2 var(--bs-display); color: #fff; padding: 0 16px; }
+}
+
+/* ---------- Kacheln an den Chrom-Ziffern (helles Blatt) ---------- */
+.nn-zahl-kopf { display: flex; align-items: flex-end; gap: clamp(10px, 1vw, 18px); }
+.nn-zahl-kachel { flex: none; width: clamp(92px, 8.6vw, 140px); height: auto;
+  filter: drop-shadow(0 10px 12px rgba(6, 20, 25, .2));
+  opacity: 0; transform: translateY(-22px) scale(.94); transition: opacity .7s ease .15s, transform 1.05s cubic-bezier(.2, .75, .1, 1) .15s; }
+.is-kachel-da .nn-zahl-kachel { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .nn-zahl-kachel { transition: none; } }
