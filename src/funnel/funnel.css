@@ -111,38 +111,26 @@ main { display: block; }
 .nn-org--crew .nn-org__bild { padding-right: 26px; }   /* Platz fuer die KI-Linie rechts an den Teams vorbei */ .nn-org--crew [data-k="w1"] { grid-area: w1; } .nn-org--crew [data-k="w2"] { grid-area: w2; }
 .nn-org__schritt { padding: 10px 20px; }
 .nn-org__schritt b { font-size: clamp(14.5px, 1.08vw, 17px); }
-/* Formel MI + KI = Magie */
-.nn-org__formel { display: flex; justify-content: center; align-items: stretch; gap: 12px; margin-top: 30px; }
-.nn-org__term { display: grid; align-content: center; justify-items: center; gap: 4px; min-width: 112px; max-width: 170px; padding: 9px 14px 10px; border: 1px solid rgba(245, 242, 235, .3); border-radius: 10px; background: var(--bs-dunkel); text-align: center; }
-.nn-org__term b { font: 700 clamp(18px, 1.4vw, 22px)/1 var(--bs-display); letter-spacing: -.01em; color: #f5f2eb; }
-.nn-org__term small { font: 500 11px/1.25 var(--bs-text); color: rgba(245, 242, 235, .7); }
-.nn-org__zeichen { align-self: center; font: 600 26px/1 var(--bs-display); color: var(--bs-akzent); }
+/* Formel MI + KI = Magie entfallen (Frank, 02.12.2026) */
 @media (max-width: 991px) {
   .bs-quer__feld:has(> .bs-quer__buehne[data-buehne="crew"]), .bs-quer__feld:has(> .bs-quer__buehne[data-buehne="gleichung"]) { width: 100%; }
   .nn-org { --fh: 30px; }
   .nn-org__bild { gap: 22px; }
-  .nn-org__formel { order: 6; gap: 6px; margin-top: 8px; }
   .nn-org__knoten { gap: 7px; padding: 5px 10px 5px 7px; }
   .nn-org__knoten b { font-size: 13.5px; }
   .nn-org__kante { font-size: 10px; padding: 2px 7px 3px; }
   .nn-org--crew .nn-org__bild { column-gap: 10px; }
   .nn-org--crew .nn-org__schritt { max-width: 62%; }
   .nn-org--crew .nn-org__schritt b { white-space: normal; text-align: center; }
-  .nn-org__term { min-width: 0; flex: 1; padding: 8px 6px 9px; }
-  .nn-org__term b { font-size: 17px; }
-  .nn-org__term small { font-size: 10px; }
-  .nn-org__zeichen { font-size: 20px; }
 }
 
 /* ---------- L5: Crew-Paar (Organigramm + Gleichung nebeneinander, Formel mittig darunter) ---------- */
 .bs-quer__feld--gross .bs-quer__buehne[data-buehne="crew"] { width: clamp(460px, 46vw, 720px); }
 .nn-crew-paar { position: relative; display: grid; }
 .nn-crew-paar__teile { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 3vw, 56px); align-items: start; }
-.nn-crew-paar > .nn-org__formel { margin-top: clamp(26px, 3.6vh, 40px); }
-.nn-crew-paar > .bs-ki { left: 0; right: auto; top: auto; bottom: -22px; }   /* unter der Formel links (oben links steht seit 16.11. die breitere Geschaeftsfuehrung) */
+.nn-crew-paar > .bs-ki { left: 0; right: auto; top: auto; bottom: -22px; }   /* unter dem Organigramm links (oben links steht seit 16.11. die breitere Geschaeftsfuehrung) */
 @media (max-width: 991px) {
   .nn-crew-paar__teile { grid-template-columns: minmax(0, 1fr); gap: 48px; }
-  .nn-crew-paar > .nn-org__formel { margin-top: 32px; }
   .nn-crew-paar > .bs-ki { top: auto; bottom: -26px; }
 }
 

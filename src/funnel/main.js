@@ -143,7 +143,7 @@ const qg = teil(quergalerie({
     // oben buendig mit dem Textblock „Kurs“ (Frank, 14.11.2026)
     feldBuehne({ name: 'kurs', form: 'hoch', lage: 'oben' }),
     feldText({ gross: M.teile[1].name, klein: M.teile[1].fach, claim: M.teile[1].claim, text: M.teile[1].desc, lage: 'mitte' }),
-    // Crew (Frank, 14.11.2026): ein Organigramm mit Ablauf aus den Teams, darunter mittig die Formel MI + KI = Magie.
+    // Crew (Frank, 14.11.2026): ein Organigramm mit Ablauf aus den Teams (die Formel MI + KI = Magie darunter seit 02.12.2026 entfallen).
     // Eigenes HTML/SVG in der Buehne, Aufbau unten (organigramm()). Ersetzt das Bild Mensch + Agent und die Gleichung.
     feldBuehne({ name: 'crew', form: 'gross', lage: 'oben' }),
     feldText({ gross: M.teile[2].name, klein: M.teile[2].fach, claim: M.teile[2].claim, text: M.teile[2].desc, lage: 'unten' }),
@@ -193,8 +193,7 @@ const ORG = {
   // „Die Agenten speichern auch das Wissen und optimieren die Prozesse.“ (Frank, 14.11.2026)
   kiAblauf: [['w0', 'speichern'], ['w1', 'optimieren']],
   kiAblaufText: 'KI-Agenten speichern das Wissen und optimieren die Prozesse',
-  // Formel unter dem Organigramm (Frank, 14.11.2026)
-  formel: [['MI', 'Menschliche Intelligenz'], '+', ['KI', 'Künstliche Intelligenz'], '=', ['Magie', 'Mensch und KI im Zusammenspiel']],
+  // Die Formel „MI + KI = Magie“ unter dem Organigramm (14.11.2026) ist entfallen (Frank, 02.12.2026: „das nimm heraus“)
 };
 // Figuren: „Jeder Punkt ist ein Ich“ (Frank) – Frank im Ganzkoerper (Hochglanz-Foto), bei den KI-Agenten das Exo.
 // Ausschnitt ueber die Anker aus figuren.json (Kopf oben … Fuesse unten, Koerpermitte), freigestellt ueber die Hof-Maske.
@@ -211,7 +210,6 @@ function organigramm(buehne) {
   const kn = Object.fromEntries(ORG.knoten.map(([id, name, n]) => [id, { name, n }]));
   const figurenHtml = (n, exo) => `<span class="nn-org__figuren${exo ? ' nn-org__figuren--exo' : ''}">${'<i></i>'.repeat(n)}</span>`;
   const knoten = (id) => `<div class="nn-org__knoten" data-k="${id}">${figurenHtml(kn[id].n)}<b>${esc(kn[id].name)}</b></div>`;
-  const formelText = ORG.formel.map((f) => (Array.isArray(f) ? `${f[0]} (${f[1]})` : f)).join(' ');
   const T = ORG.teams;
   const kiLinien = ['ki-g', 'ki-f', 'ki-m', ...T.map((t) => `ki-${t}`)];   // KI-Agenten unterstuetzen alle Ebenen (Frank, 14.11.2026)
   const ebenen = ['g', 'f', 'm', ...T].map((id) => kn[id].name);
@@ -223,7 +221,6 @@ function organigramm(buehne) {
         <li>${esc(ORG.kiAblaufText)}</li>
       </ul>
       <ol class="sr-only" aria-label="Ablauf aus den Teams">${ORG.ablauf.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>
-      <p class="sr-only">${esc(formelText)}</p>
       <div class="nn-org__bild" aria-hidden="true">
         <svg class="nn-org__linien" xmlns="http://www.w3.org/2000/svg">${ORG.linien.map(([a, b]) => `<path data-l="${a}-${b}" pathLength="1" />`).join('')}${ORG.linien.map(([a, b]) => `<path class="nn-org__pfeil" data-p="${a}-${b}" />`).join('')}</svg>
         <svg class="nn-org__ki-linien" xmlns="http://www.w3.org/2000/svg">${kiLinien.map((id) => `<path data-l="${id}" /><path class="nn-org__pfeil" data-p="${id}" />`).join('')}</svg>
@@ -231,8 +228,6 @@ function organigramm(buehne) {
         ${ORG.kiAblauf.map(([id, t]) => `<span class="nn-org__kante" data-kante="ki-${id}">${esc(t)}</span>`).join('')}
         ${knoten('g')}${knoten('f')}<div class="nn-org__knoten nn-org__knoten--ki" data-k="ki">${figurenHtml(ORG.kiAnzahl, true)}<b>${esc(ORG.ki)}</b><span class="nn-org__kante">${esc(ORG.kante)}</span></div>${knoten('m')}<div class="nn-org__teams">${T.map(knoten).join('')}</div>
         ${ORG.ablauf.map((t, i) => `<div class="nn-org__knoten nn-org__schritt" data-k="w${i}"><b>${esc(t)}</b></div>`).join('')}
-        <div class="nn-org__formel" aria-hidden="true">${ORG.formel.map((f) => (Array.isArray(f)
-          ? `<div class="nn-org__term"><b>${esc(f[0])}</b><small>${esc(f[1])}</small></div>` : `<span class="nn-org__zeichen">${esc(f)}</span>`)).join('')}</div>
       </div>
       ${hilfen.kiHinweis(I.KI)}
     </div>`);
@@ -299,7 +294,7 @@ function organigramm(buehne) {
   document.fonts.ready.then(zeichnen);
   if (reduced) return;
   // Einspielung von oben nach unten: Kasten per Clip, Linie waechst, Pfeilspitze, naechster Kasten …; zuletzt KI-Agenten,
-  // die gestrichelten Linien und die Pills, danach die Formel
+  // die gestrichelten Linien und die Pills
   const k = (id) => qs(`[data-k="${id}"]`, bild);
   const l = (n) => qs(`[data-l="${n}"]`, bild);
   const p = (n) => qs(`[data-p="${n}"]`, bild);
@@ -314,8 +309,6 @@ function organigramm(buehne) {
   gsap.set([k('g'), k('f'), k('m'), ...T.map(k), k('ki'), k('w0'), k('w1'), k('w2')], clip());
   gsap.set(bild.querySelectorAll('.nn-org__figuren i'), { autoAlpha: 0, y: 6 });
   gsap.set(bild.querySelectorAll('.nn-org__kante'), { autoAlpha: 0 });
-  gsap.set(bild.querySelectorAll('.nn-org__term'), clip());
-  gsap.set(bild.querySelectorAll('.nn-org__zeichen'), { autoAlpha: 0, y: 8 });
   const figuren = (ids) => [ids.flatMap((id) => [...k(id).querySelectorAll('.nn-org__figuren i')]), { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.04, ease: 'expo.out' }, '<0.15'];
   const tl = gsap.timeline({ paused: true })
     .to(k('g'), auf).to(...figuren(['g']))
@@ -332,12 +325,9 @@ function organigramm(buehne) {
     .to(T.map((t) => l(`${t}-w0`)), wachsen, '-=0.1').to(T.map((t) => p(`${t}-w0`)), spitzeAn, '-=0.05').to(k('w0'), auf)
     .to(l('w0-w1'), wachsen, '-=0.15').to(p('w0-w1'), spitzeAn, '-=0.05').to(k('w1'), auf)
     .to(l('w1-w2'), wachsen, '-=0.15').to(p('w1-w2'), spitzeAn, '-=0.05').to(k('w2'), auf)
-    // KI-Agenten speichern das Wissen und optimieren die Prozesse (nach dem Ablauf, vor der Formel)
+    // KI-Agenten speichern das Wissen und optimieren die Prozesse (nach dem Ablauf)
     .to(qs('.nn-org__ki-unten', bild), { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'expo.inOut' }, '-=0.1')
-    .to(bild.querySelectorAll('[data-kante^="ki-w"]'), { autoAlpha: 1, duration: 0.3, stagger: 0.12 }, '-=0.35')
-    // zuletzt die Formel: Kaesten per Clip, Zeichen dazwischen
-    .to(bild.querySelectorAll('.nn-org__term'), { ...auf, stagger: 0.16 }, '-=0.1')
-    .to(bild.querySelectorAll('.nn-org__zeichen'), { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.16, ease: 'expo.out' }, '<0.2');
+    .to(bild.querySelectorAll('[data-kante^="ki-w"]'), { autoAlpha: 1, duration: 0.3, stagger: 0.12 }, '-=0.35');
   // Tempo (Frank, 15.11.2026: „in den Feldern fehlen oft die …“): Die Abfolge dauert ~9 s, das Organigramm ist in der
   // Quer-Galerie aber nur 2–3 s im Bild. KI-Linien, Ablauf und Formel kamen erst nach dem Hinausscrollen. Jetzt gut 3 s,
   // Start schon bei 15 % Sichtbarkeit, und wer vorher weiterscrollt, findet beim Zurueckkommen alles fertig.
@@ -380,15 +370,14 @@ function lageIn(bild, id) {
   const L = (r.left - o.left) / f; const T = (r.top - o.top) / f; const W = r.width / f; const H = r.height / f;
   return { l: L, r: L + W, t: T, b: T + H, x: L + W / 2 };
 }
-// Crew-Feld aufbauen: das Organigramm mit Ablauf, darunter mittig die Formel und ein KI-Label
+// Crew-Feld aufbauen: das Organigramm mit Ablauf und ein KI-Label
 const crewPaar = el('<div class="nn-crew-paar"><div class="nn-crew-paar__teile"></div></div>');
 qg.buehnen.crew.append(crewPaar);
 const crewTeile = qs('.nn-crew-paar__teile', crewPaar);
 organigramm(crewTeile);
 const orgWurzel = crewTeile.firstElementChild;
-// Die sichtbare Formel verlaesst hier das aria-hidden-Bild; sie traegt selbst aria-hidden, Screenreader lesen sie
-// einmal aus dem p.sr-only (vorher doppelt)
-crewPaar.append(qs('p.sr-only', orgWurzel), qs('.nn-org__formel', orgWurzel), qs('.bs-ki', orgWurzel));
+// Hinweis „KI-generiert“ unter das Organigramm (die Formel darueber ist seit 02.12.2026 entfallen)
+crewPaar.append(qs('.bs-ki', orgWurzel));
 
 // Feld des Organigramms (Lage und Groesse setzt crewAusrichten)
 const crewFelder = [qg.buehnen.crew.closest('.bs-quer__feld')];
@@ -409,7 +398,7 @@ function crewAusrichten() {
   if (reduced || window.innerWidth < 992) return;
   const oben = Math.min(110, window.innerHeight * 0.12);                  // wie --band-oben
   const rand = 30;                                                        // wie --band-unten
-  const h = crewPaar.offsetHeight + 24;                                    // + Hinweis „KI-generiert“ unter der Formel
+  const h = crewPaar.offsetHeight + 24;                                    // + Hinweis „KI-generiert“ unter dem Organigramm
   const w = crewPaar.offsetWidth;
   const s = Math.max(0.62, Math.min(1.9, (window.innerHeight - oben - rand) / h, (window.innerWidth * 0.94) / w));
   crewFelder.forEach((f) => { f.style.paddingTop = `${Math.round(oben)}px`; });
