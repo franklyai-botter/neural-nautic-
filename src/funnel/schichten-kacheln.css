@@ -44,6 +44,10 @@
 .nn-turm__marke.is-aktiv b { color: var(--bs-leuchten); }
 .nn-turm__marke.is-aktiv::before { background: var(--bs-leuchten); }
 
+/* Bis die Ausgangslage per JS gesetzt ist (erst kurz vor Sicht, schichten-kacheln.js), bleibt der Bau ausgeblendet */
+.nn-turm.is-bereit:not(.is-gesetzt) .nn-turm__bau,
+.nn-turm.is-bereit:not(.is-gesetzt) .nn-turm__zeile { visibility: hidden; }
+
 /* Zeile unter dem Turm: nur mobil (dort ist neben dem Turm kein Platz) */
 .nn-turm__zeile { display: none; }
 

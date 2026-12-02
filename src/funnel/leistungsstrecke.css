@@ -36,6 +36,9 @@
 .nn-ls__begleitlinie span { position: absolute; left: 0; top: 12px; white-space: nowrap; font: 500 11px/1 var(--bs-mono); letter-spacing: .12em;
   text-transform: uppercase; color: rgba(255, 255, 255, .55); }
 @keyframes nn-ls-lauf { to { background-position: 20px 0; } }
+/* Endlose Animationen laufen nur, solange der Abschnitt im Bild ist (02.12.2026, Performance-Check): background-position
+   wird nicht vom Compositor animiert, kostete sonst ab Seitenstart jeden Frame Hauptthread-Zeit */
+.nn-ls:not(.is-im-bild) .nn-ls__begleitlinie, .nn-ls:not(.is-im-bild) .nn-ls__hinweis span { animation-play-state: paused; }
 
 .nn-ls__begleit { position: relative; flex: none; display: grid; gap: 18px; }
 .nn-ls__begleit-titel { position: relative; min-height: 46px; margin: 0; padding: 0 0 0 64px; font: 500 12px/18px var(--bs-mono);

@@ -27,6 +27,8 @@ html:not(.js) .bs-lader { display: none !important; }
 #nn-statisch ul { list-style: disc; padding-left: 1.4em; }
 #nn-statisch ol { list-style: decimal; padding-left: 1.6em; }
 #nn-statisch li { margin: .3em 0; }
+/* Listen aus Karten (Leistungsstrecke, Schritte): die Karten tragen ihre Nummer selbst („01 Verstehen“), keine zweite */
+#nn-statisch ol:has(> li > article) { list-style: none; padding-left: 0; }
 #nn-statisch a { color: #6feff5; text-decoration: underline; text-underline-offset: .15em; }
 #nn-statisch a:hover { text-decoration-thickness: 2px; }
 #nn-statisch a:focus-visible { outline: 2px solid #6feff5; outline-offset: 2px; }

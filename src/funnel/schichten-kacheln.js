@@ -71,12 +71,24 @@ export function turm(buehne, schichten, abschnitt) {
   };
   if (reduced) { fertig(); return; }
 
-  // Ausgangslage: alle Kacheln ueber ihrem Platz, unsichtbar
+  // Ausgangslage: alle Kacheln ueber ihrem Platz, unsichtbar. Gesetzt wird sie erst, wenn der Turm naeher als eine
+  // Bildschirmhoehe ist (02.12.2026, Performance-Check): gsap.set beim Seitenstart erzwang eine Style-Berechnung der
+  // ganzen, gerade aufgebauten Seite (~340 ms gedrosselt). Bis dahin blendet CSS den Bau aus (.is-bereit:not(.is-gesetzt)).
   wurzel.classList.add('is-bereit');
-  gsap.set(bilder, { yPercent: -62, xPercent: 14, opacity: 0 });   // kommt schraeg von rechts oben, wie der Versatz
-  gsap.set(wurzel.querySelectorAll('.nn-turm__schatten'), { opacity: 0, scaleX: 0.82 });
-  gsap.set(marken, { opacity: 0, x: -12 });
-  gsap.set(zeile, { opacity: 0 });
+  let gesetzt = false;
+  const vorbereiten = () => {
+    if (gesetzt) return;
+    gesetzt = true;
+    gsap.set(bilder, { yPercent: -62, xPercent: 14, opacity: 0 });   // kommt schraeg von rechts oben, wie der Versatz
+    gsap.set(wurzel.querySelectorAll('.nn-turm__schatten'), { opacity: 0, scaleX: 0.82 });
+    gsap.set(marken, { opacity: 0, x: -12 });
+    gsap.set(zeile, { opacity: 0 });
+    wurzel.classList.add('is-gesetzt');
+  };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); vorbereiten(); } },
+      { rootMargin: '100% 0px 100% 0px' }).observe(abschnitt);
+  } else vorbereiten();
 
   let gestartet = false;
   const abspielen = () => {
@@ -113,6 +125,7 @@ export function turm(buehne, schichten, abschnitt) {
   new IntersectionObserver(([e], io) => {
     if (!e.isIntersecting) return;
     io.disconnect();
+    vorbereiten();
     bilder.forEach((im) => { if (im.dataset.srcset) { im.srcset = im.dataset.srcset; im.removeAttribute('data-srcset'); } });
     geladen(bilder).then(abspielen);
   }, { threshold: 0.55 }).observe(buehne);

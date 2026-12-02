@@ -70,14 +70,21 @@ export function leistungsstrecke(c) {
   const begleitKnoten = root.querySelector('.nn-ls__knoten--begleit');
   const begleit = root.querySelector('.nn-ls__begleit');
 
-  // Schaubilder einsetzen; gespielt wird je Station genau einmal
+  // Schaubilder einsetzen, erst wenn der Abschnitt naeher als eine Bildschirmhoehe ist (02.12.2026, Performance-Check:
+  // spart Aufbau und Layout von rund 200 Knoten beim Seitenstart; die Rahmen .nn-ls__bild haben feste Hoehe, nichts
+  // springt). Gespielt wird je Station genau einmal.
   const bilder = stationen.map((s) => {
-    const w = s.querySelector('.nn-ls__bild');
-    const sb = schaubild(w.dataset.schaubild);
-    w.innerHTML = sb.html;
-    return { s, w: w.firstElementChild, sb, gespielt: false };
+    const halter = s.querySelector('.nn-ls__bild');
+    return { s, halter, w: null, sb: schaubild(halter.dataset.schaubild), gespielt: false };
   });
+  let gefuellt = false;
+  const fuellen = () => {
+    if (gefuellt) return;
+    gefuellt = true;
+    bilder.forEach((b) => { b.halter.innerHTML = b.sb.html; b.w = b.halter.firstElementChild; });
+  };
   const abspielen = (b) => {
+    fuellen();
     if (b.gespielt) return;
     b.gespielt = true;
     b.s.classList.add('is-erreicht');
@@ -112,7 +119,22 @@ export function leistungsstrecke(c) {
   }
 
   function start() {
-    vermessen();
+    // Endlose CSS-Animationen (Begleitlinie, Hinweispfeil) nur, solange der Abschnitt im Bild ist
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => root.classList.toggle('is-im-bild', e.isIntersecting)).observe(root);
+    else root.classList.add('is-im-bild');
+    // Schaubilder, Vermessung und (Reduced Motion) Endzustand erst kurz vor Sicht
+    let nahDa = false;
+    const nah = () => {
+      if (nahDa) return;
+      nahDa = true;
+      fuellen();
+      vermessen();
+      if (reduced) bilder.forEach(abspielen);
+    };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); nah(); } },
+        { rootMargin: '100% 0px 100% 0px' }).observe(root);
+    } else nah();
     const mm = gsap.matchMedia();
     if (!reduced) {
       mm.add('(min-width: 992px)', () => {
@@ -146,12 +168,13 @@ export function leistungsstrecke(c) {
     }
     // Wischen (unter 992px oder Reduced Motion): Marke = 60 % des sichtbaren Ausschnitts der Spur
     const wischen = () => {
+      nah();
       const r = spur.getBoundingClientRect();
       fortschritt(r.left + r.width * (reduced ? 1 : 0.6));
     };
     mm.add(reduced ? 'all' : '(max-width: 991px)', () => {
       root.classList.add('is-wisch');
-      vermessen(); wischen();
+      if (nahDa) { vermessen(); wischen(); }   // Wechsel quer -> wischen bei schon sichtbarem Abschnitt
       spur.addEventListener('scroll', wischen, { passive: true });
       // Erst spielen, wenn die Spur ueberhaupt im Bild ist
       const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) wischen(); }, { threshold: 0.4 });
@@ -159,7 +182,6 @@ export function leistungsstrecke(c) {
       window.addEventListener('resize', vermessen);
       return () => { root.classList.remove('is-wisch'); spur.removeEventListener('scroll', wischen); io.disconnect(); window.removeEventListener('resize', vermessen); };
     });
-    if (reduced) bilder.forEach(abspielen);
   }
 
   return { el: root, start };

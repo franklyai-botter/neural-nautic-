@@ -192,7 +192,17 @@ AUSZUG_JS = r"""() => {
     if (label && !hatInhalt(kinder) && (tag === 'a' || n.hasAttribute('data-roll'))) kinder = [text(label)];
     const behalten = BLOCK.has(tag) || (INLINE.has(tag) && (tag !== 'a' || n.hasAttribute('href')));
     const istBlockig = blockig(n);
-    const rand = istBlockig ? [text(' ')] : [];
+    // Eigene Zeile (02.12.2026): Textblock in einem Link („Reifegrad-Check“ / „Wo Sie heute stehen …“) und Links, die
+    // als Kachel oder Pille gesetzt sind (Belege im Hero), liefen sonst ohne Trenner ineinander. Kurze Teile (Nummern
+    // wie „01“) bleiben in der Zeile; Kopf, Menue, Fuss und Sprungnavigationen bleiben einzeilig.
+    const d = getComputedStyle(n).display;
+    const blockEbene = !(d.startsWith('inline') || d === 'contents');
+    const ausgenommen = !!n.closest('header.bs-kopf, .bs-menue, footer, nav');
+    const behaltenVorab = BLOCK.has(tag) || (INLINE.has(tag) && (tag !== 'a' || n.hasAttribute('href')));
+    const imLink = !!n.parentElement?.closest('a[href]');
+    const zeile = blockEbene && !ausgenommen && ((tag === 'a' && n.hasAttribute('href'))
+      || (imLink && !behaltenVorab && n.textContent.trim().length > 3));
+    const rand = zeile ? [document.createElement('br')] : istBlockig ? [text(' ')] : [];
     if (!behalten) {
       // Ausgepackter Block mit reinem Fliesstext (<div>/<small>/<span> als eigene Zeile) wird zum Absatz, ausser im
       // Fliesstext (in h1–h6, p, a …). Stehen die Teile nebeneinander, wird daraus ein Absatz, sonst je Zeile einer.

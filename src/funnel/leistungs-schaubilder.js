@@ -55,10 +55,11 @@ function potenzial() {
 const SCHICHT = { 1: 'infrastruktur', 2: 'daten', 3: 'modelle', 4: 'orchestrierung', 5: 'anwendungen', 6: 'datenschutz', 7: 'governance' };
 function architektur() {
   const html = `
-  <div class="nn-sb nn-sb--architektur" role="img" aria-label="Die sieben Schichten der KI-Architektur setzen sich von Infrastruktur bis Governance zu einem Turm zusammen.">
+  <div class="nn-sb nn-sb--architektur">
+    <p class="sr-only">Die sieben Schichten der KI-Architektur setzen sich von Infrastruktur bis Governance zu einem Turm zusammen.</p>
     ${[1, 2, 3, 4, 5, 6, 7].map((n) => `<img style="--i:${n - 1}" src="/medien/schichten/schicht-${n}-${SCHICHT[n]}-200.webp" srcset="/medien/schichten/schicht-${n}-${SCHICHT[n]}-200.webp 200w, /medien/schichten/schicht-${n}-${SCHICHT[n]}-360.webp 360w" sizes="160px" width="200" height="179" alt="" loading="lazy" decoding="async" />`).join('')}
-    <p class="nn-sb__legende"><b>07</b> Governance</p>
-    <p class="nn-sb__legende nn-sb__legende--unten"><b>01</b> Infrastruktur</p>
+    <p class="nn-sb__legende" aria-hidden="true"><b>07</b> Governance</p>
+    <p class="nn-sb__legende nn-sb__legende--unten" aria-hidden="true"><b>01</b> Infrastruktur</p>
     <span class="bs-ki">KI-generiert</span>
   </div>`;
   return {
