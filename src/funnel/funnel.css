@@ -278,3 +278,13 @@ main { display: block; }
 /* Weiche rueckt unter das leere Ende der Galerie (gleicher heller Grund, unsichtbare Naht). Unter dem Monogramm war
    das Blatt bis zum Fensterende leer, danach kam der Weiche-Inhalt erst mittig im naechsten Bildschirm (Frank 15.11.2026) */
 @media (min-width: 992px) { #wege { margin-top: -28vh; } }
+
+/* Methodenfelder Kurs, Crew, Maschinenraum (Frank 02.12.2026): „MASCHINENRAUM“ braucht bei der Galerie-Schrift
+   (clamp(32px, 4.4vw, 72px), alle gleich gross, Frank 15.11.) rund 39vw, das Feld ist im Kern nur clamp(300px, 28vw, 420px)
+   breit, in der Querlage wurde das Wort rechts abgeschnitten. Das Feld waechst deshalb mit der Ueberschrift; Claim und Text
+   behalten die alte Breite. Kurs und Crew sind kuerzer und bleiben unveraendert. Unter 992px stapelt der Kern (86 %). */
+@media (min-width: 992px) {
+  .bs-quer__feld--text { width: auto; min-width: clamp(300px, 28vw, 420px); }
+  .bs-quer__feld--text > :not(.bs-quer__gross) { max-width: clamp(300px, 28vw, 420px); }
+  .bs-quer__feld--text .bs-quer__gross { white-space: nowrap; }
+}
